@@ -21,19 +21,19 @@ const About = () => {
 
       <div className='mt-5 flex flex-col gap-3 text-slate-500'>
         <p>
-  <p>
-  Third-year Computer Science student at Sathyabama Institute of Science and
-  Technology, Chennai, with a CGPA of 9.47 and ranked 11th among 1,700+
-  students. I'm a full-stack developer specializing in MERN and PERN stack
-  applications, with experience building production-grade projects across
-  finance, project management, and collaborative platforms. I've co-authored
-  a research paper presented at an international conference, solved 700+ DSA
-  problems, and led technical workshops for 150+ students as a former IEEE WIE
-  Executive Committee Member. Currently exploring Low-Level Design, Generative
-  AI, and scalable software architecture while seeking Software Development
-  Engineer internship opportunities.
-</p>
-</p>
+          Third-year Computer Science student at Sathyabama Institute of
+          Science and Technology, Chennai, with a CGPA of 9.51, ranked 11th
+          among 1,700+ students. I'm a full-stack developer working with the
+          MERN and PERN stacks, with experience building and deploying projects
+          across finance, project management, and collaborative workspaces.
+          I've co-authored a research paper presented at an international
+          conference, solved 1,000+ DSA problems in C++, and currently serve as
+          Technical Team Lead of the Institution of Engineers (India) Student
+          Chapter. Previously, as an IEEE WIE Executive Committee Member, I led
+          workshops for 150+ students. Currently exploring Low-Level Design,
+          Generative AI, and scalable software architecture while seeking
+          Software Development Engineer internship opportunities.
+        </p>
       </div>
 
       <div className='py-10 flex flex-col'>
@@ -41,7 +41,11 @@ const About = () => {
 
         <div className='mt-16 flex flex-wrap gap-12'>
           {skills.map((skill) => (
-            <div className='block-container w-20 h-20' key={skill.name}>
+            <div
+              className='block-container w-20 h-20'
+              key={skill.name}
+              title={skill.name}
+            >
               <div className='btn-back rounded-xl' />
               <div className='btn-front rounded-xl flex justify-center items-center'>
                 <img
@@ -56,51 +60,50 @@ const About = () => {
       </div>
 
       <div className='py-10'>
-  <h3 className='subhead-text'>Currently Exploring</h3>
+        <h3 className='subhead-text'>Currently Exploring</h3>
 
-  <div className='mt-5 grid md:grid-cols-2 gap-4'>
-    <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-      <h4 className='font-semibold'>Low-Level Design (LLD)</h4>
-      <p className='text-slate-500 text-sm mt-1'>
-        Learning object-oriented design, SOLID principles, design patterns,
-        and building maintainable and scalable software components.
-      </p>
-    </div>
+        <div className='mt-5 grid md:grid-cols-2 gap-4'>
+          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
+            <h4 className='font-semibold'>Low-Level Design (LLD)</h4>
+            <p className='text-slate-500 text-sm mt-1'>
+              Applying SOLID principles in C++ and moving on to design patterns
+              and maintainable, scalable software components.
+            </p>
+          </div>
 
-    <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-      <h4 className='font-semibold'>Generative AI & LLM Integrations</h4>
-      <p className='text-slate-500 text-sm mt-1'>
-        Building AI-powered applications using modern LLM APIs and exploring
-        agent-based workflows.
-      </p>
-    </div>
+          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
+            <h4 className='font-semibold'>Generative AI & LLM Integrations</h4>
+            <p className='text-slate-500 text-sm mt-1'>
+              Building AI-powered applications using modern LLM APIs and
+              exploring agent-based workflows.
+            </p>
+          </div>
 
-    <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-      <h4 className='font-semibold'>Next.js Full-Stack Architecture</h4>
-      <p className='text-slate-500 text-sm mt-1'>
-        Exploring advanced patterns for authentication, databases, caching,
-        APIs, and deployment.
-      </p>
-    </div>
+          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
+            <h4 className='font-semibold'>Next.js Full-Stack Architecture</h4>
+            <p className='text-slate-500 text-sm mt-1'>
+              Exploring advanced patterns for authentication, databases,
+              caching, APIs, and deployment.
+            </p>
+          </div>
 
-    <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-      <h4 className='font-semibold'>Competitive Programming</h4>
-      <p className='text-slate-500 text-sm mt-1'>
-        Strengthening problem-solving skills through LeetCode and Codeforces
-        contests.
-      </p>
-    </div>
-  </div>
-</div>
+          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
+            <h4 className='font-semibold'>Competitive Programming</h4>
+            <p className='text-slate-500 text-sm mt-1'>
+              Strengthening problem-solving skills through LeetCode and
+              Codeforces contests (LeetCode contest rating 1671).
+            </p>
+          </div>
+        </div>
+      </div>
 
       <div className='py-16'>
         <h3 className='subhead-text'>Achievements & Certifications</h3>
 
         <div className='mt-5 flex flex-col gap-3 text-slate-500'>
           <p>
-            A timeline of my key milestones — research publications, awards,
-            leadership, certifications, and competitive programming
-            achievements.
+            A timeline of my key milestones — leadership, research, awards,
+            certifications, and competitive programming achievements.
           </p>
         </div>
 
@@ -154,6 +157,17 @@ const About = () => {
                     </li>
                   ))}
                 </ul>
+
+                {item.credentialUrl && (
+                  <a
+                    href={item.credentialUrl}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='inline-block text-sm text-blue-400 underline'
+                  >
+                    {item.credentialLabel || "View credential"} ↗
+                  </a>
+                )}
               </VerticalTimelineElement>
             ))}
           </VerticalTimeline>

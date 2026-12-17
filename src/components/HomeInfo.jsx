@@ -19,7 +19,7 @@ const HomeInfo = ({ currentStage }) => {
         <p className='font-medium sm:text-xl text-center'>
           Chancellor's Scholarship Merit Awardee • 11th Rank
           <br />
-          Research Author • 700+ DSA Problems Solved
+          Research Author • 1,000+ DSA Problems Solved
         </p>
         <Link to='/about' className='neo-brutalism-white neo-btn'>
           Learn more
@@ -33,9 +33,9 @@ const HomeInfo = ({ currentStage }) => {
     return (
       <div className='info-box'>
         <p className='font-medium text-center sm:text-xl'>
-          Built production-ready full-stack applications
+          Deployed full-stack apps with auth & billing
           <br />
-          using MERN, PERN & Next.js
+          using React, Next.js, Node.js & PostgreSQL
         </p>
         <Link to='/projects' className='neo-brutalism-white neo-btn'>
           View my projects
