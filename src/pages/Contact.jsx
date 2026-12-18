@@ -5,8 +5,10 @@ import { Suspense, useRef, useState } from "react";
 import { Fox } from "../models";
 import useAlert from "../hooks/useAlert";
 import { Alert, Loader } from "../components";
+import { useTheme } from "../context/ThemeContext";
 
 const Contact = () => {
+  const { isDark } = useTheme();
   const formRef = useRef();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const { alert, showAlert, hideAlert } = useAlert();
@@ -83,7 +85,7 @@ const Contact = () => {
           onSubmit={handleSubmit}
           className='w-full flex flex-col gap-7 mt-14'
         >
-          <label className='text-black-500 font-semibold'>
+          <label className='text-black-500 dark:text-slate-200 font-semibold'>
             Name
             <input
               type='text'
@@ -97,7 +99,7 @@ const Contact = () => {
               onBlur={handleBlur}
             />
           </label>
-          <label className='text-black-500 font-semibold'>
+          <label className='text-black-500 dark:text-slate-200 font-semibold'>
             Email
             <input
               type='email'
@@ -111,7 +113,7 @@ const Contact = () => {
               onBlur={handleBlur}
             />
           </label>
-          <label className='text-black-500 font-semibold'>
+          <label className='text-black-500 dark:text-slate-200 font-semibold'>
             Your Message
             <textarea
               name='message'
@@ -146,14 +148,22 @@ const Contact = () => {
             far: 1000,
           }}
         >
-          <directionalLight position={[0, 0, 1]} intensity={2.5} />
-          <ambientLight intensity={1} />
-          <pointLight position={[5, 10, 0]} intensity={2} />
+          <directionalLight
+            position={[0, 0, 1]}
+            intensity={isDark ? 1.8 : 2.5}
+            color={isDark ? "#cbd5e1" : "#ffffff"}
+          />
+          <ambientLight intensity={isDark ? 0.65 : 1} />
+          <pointLight
+            position={[5, 10, 0]}
+            intensity={isDark ? 1.6 : 2}
+            color={isDark ? "#fde68a" : "#ffffff"}
+          />
           <spotLight
             position={[10, 10, 10]}
             angle={0.15}
             penumbra={1}
-            intensity={2}
+            intensity={isDark ? 1.6 : 2}
           />
 
           <Suspense fallback={<Loader />}>

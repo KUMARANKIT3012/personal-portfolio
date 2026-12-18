@@ -9,7 +9,7 @@ return ( <section className='max-container'> <h1 className='head-text'>
 My{" "} <span className='blue-gradient_text drop-shadow font-semibold'>
 Projects </span> </h1>
 
-  <p className='text-slate-500 mt-2 leading-relaxed'>
+  <p className='text-slate-500 dark:text-slate-300 mt-2 leading-relaxed'>
     Here are some of the projects I've built — production-grade full-stack
     applications spanning finance, project management, and collaborative
     tools. Most are open-source, so feel free to explore the codebase or
@@ -31,17 +31,19 @@ Projects </span> </h1>
         </div>
 
         <div className='mt-5 flex flex-col'>
-          <h4 className='text-2xl font-poppins font-semibold'>
+          <h4 className='text-2xl font-poppins font-semibold dark:text-white'>
             {project.name}
           </h4>
 
-          <p className='mt-2 text-slate-500'>{project.description}</p>
+          <p className='mt-2 text-slate-500 dark:text-slate-400'>
+            {project.description}
+          </p>
 
           <div className='flex flex-wrap gap-2 mt-4'>
             {project.techStack?.map((tech) => (
               <span
                 key={tech}
-                className='px-3 py-1 text-sm font-medium rounded-lg bg-white border border-slate-200 text-slate-700'
+                className='px-3 py-1 text-sm font-medium rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-colors'
               >
                 {tech}
               </span>
@@ -53,7 +55,7 @@ Projects </span> </h1>
               to={project.liveLink}
               target='_blank'
               rel='noopener noreferrer'
-              className='flex items-center gap-1 font-semibold text-blue-600'
+              className='flex items-center gap-1 font-semibold text-blue-600 dark:text-sky-400'
             >
               Live Demo
               <img
@@ -67,7 +69,7 @@ Projects </span> </h1>
               to={project.link}
               target='_blank'
               rel='noopener noreferrer'
-              className='flex items-center gap-1 font-semibold text-slate-600'
+              className='flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300'
             >
               GitHub
               <img
@@ -82,7 +84,7 @@ Projects </span> </h1>
                 to={project.paperLink}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='flex items-center gap-1 font-semibold text-purple-600'
+                className='flex items-center gap-1 font-semibold text-purple-600 dark:text-purple-400'
               >
                 Research Paper
                 <img
@@ -98,7 +100,7 @@ Projects </span> </h1>
     ))}
   </div>
 
-  <hr className='border-slate-800' />
+  <hr className='border-slate-200 dark:border-slate-800' />
 
   <CTA />
 </section>

@@ -5,10 +5,13 @@ import {
 
 import { CTA } from "../components";
 import { achievements, skills } from "../constants";
+import { useTheme } from "../context/ThemeContext";
 
 import "react-vertical-timeline-component/style.min.css";
 
 const About = () => {
+  const { isDark } = useTheme();
+
   return (
     <section className='max-container'>
       <h1 className='head-text'>
@@ -19,7 +22,7 @@ const About = () => {
         👋
       </h1>
 
-      <div className='mt-5 flex flex-col gap-3 text-slate-500'>
+      <div className='mt-5 flex flex-col gap-3 text-slate-500 dark:text-slate-300'>
         <p>
           Third-year Computer Science student at Sathyabama Institute of
           Science and Technology, Chennai, with a CGPA of 9.51, ranked 11th
@@ -51,7 +54,11 @@ const About = () => {
                 <img
                   src={skill.imageUrl}
                   alt={skill.name}
-                  className='w-1/2 h-1/2 object-contain'
+                  className={`w-1/2 h-1/2 object-contain ${
+                    skill.name === "Express" || skill.name === "GitHub"
+                      ? "dark:invert"
+                      : ""
+                  }`}
                 />
               </div>
             </div>
@@ -63,33 +70,41 @@ const About = () => {
         <h3 className='subhead-text'>Currently Exploring</h3>
 
         <div className='mt-5 grid md:grid-cols-2 gap-4'>
-          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-            <h4 className='font-semibold'>Low-Level Design (LLD)</h4>
-            <p className='text-slate-500 text-sm mt-1'>
+          <div className='p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 transition-colors'>
+            <h4 className='font-semibold dark:text-white'>
+              Low-Level Design (LLD)
+            </h4>
+            <p className='text-slate-500 dark:text-slate-400 text-sm mt-1'>
               Applying SOLID principles in C++ and moving on to design patterns
               and maintainable, scalable software components.
             </p>
           </div>
 
-          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-            <h4 className='font-semibold'>Generative AI & LLM Integrations</h4>
-            <p className='text-slate-500 text-sm mt-1'>
+          <div className='p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 transition-colors'>
+            <h4 className='font-semibold dark:text-white'>
+              Generative AI & LLM Integrations
+            </h4>
+            <p className='text-slate-500 dark:text-slate-400 text-sm mt-1'>
               Building AI-powered applications using modern LLM APIs and
               exploring agent-based workflows.
             </p>
           </div>
 
-          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-            <h4 className='font-semibold'>Next.js Full-Stack Architecture</h4>
-            <p className='text-slate-500 text-sm mt-1'>
+          <div className='p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 transition-colors'>
+            <h4 className='font-semibold dark:text-white'>
+              Next.js Full-Stack Architecture
+            </h4>
+            <p className='text-slate-500 dark:text-slate-400 text-sm mt-1'>
               Exploring advanced patterns for authentication, databases,
               caching, APIs, and deployment.
             </p>
           </div>
 
-          <div className='p-4 rounded-lg border border-slate-200 bg-white'>
-            <h4 className='font-semibold'>Competitive Programming</h4>
-            <p className='text-slate-500 text-sm mt-1'>
+          <div className='p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 transition-colors'>
+            <h4 className='font-semibold dark:text-white'>
+              Competitive Programming
+            </h4>
+            <p className='text-slate-500 dark:text-slate-400 text-sm mt-1'>
               Strengthening problem-solving skills through LeetCode and
               Codeforces contests (LeetCode contest rating 1671).
             </p>
@@ -100,7 +115,7 @@ const About = () => {
       <div className='py-16'>
         <h3 className='subhead-text'>Achievements & Certifications</h3>
 
-        <div className='mt-5 flex flex-col gap-3 text-slate-500'>
+        <div className='mt-5 flex flex-col gap-3 text-slate-500 dark:text-slate-300'>
           <p>
             A timeline of my key milestones — leadership, research, awards,
             certifications, and competitive programming achievements.
@@ -108,7 +123,7 @@ const About = () => {
         </div>
 
         <div className='mt-12 flex'>
-          <VerticalTimeline>
+          <VerticalTimeline lineColor={isDark ? "#334155" : "#fff"}>
             {achievements.map((item, index) => (
               <VerticalTimelineElement
                 key={index}
@@ -174,7 +189,7 @@ const About = () => {
         </div>
       </div>
 
-      <hr className='border-slate-800' />
+      <hr className='border-slate-200 dark:border-slate-800' />
 
       <CTA />
     </section>

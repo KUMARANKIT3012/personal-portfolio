@@ -11,6 +11,22 @@
 
 body {
   font-family: "Work Sans", sans-serif;
+  @apply text-slate-900 dark:text-slate-100;
+}
+
+/* View Transitions radial theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 body:has(.card[data-color="blue"]:hover) {
@@ -39,11 +55,11 @@ body:has(.card[data-color="green"]:hover) {
   }
 
   .input {
-    @apply bg-white border border-gray-200 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 mt-2.5 font-normal shadow-card;
+    @apply bg-white dark:bg-slate-900/90 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-slate-100 dark:placeholder-slate-400 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 mt-2.5 font-normal shadow-card;
   }
 
   .textarea {
-    @apply block p-2.5 w-full text-sm text-gray-900 bg-white rounded-lg border border-gray-200 focus:ring-blue-500 focus:border-blue-500 mt-2.5 font-normal shadow-card;
+    @apply block p-2.5 w-full text-sm text-gray-900 dark:text-slate-100 bg-white dark:bg-slate-900/90 dark:placeholder-slate-400 rounded-lg border border-gray-200 dark:border-slate-700 focus:ring-blue-500 focus:border-blue-500 mt-2.5 font-normal shadow-card;
   }
 
   .btn {
@@ -67,7 +83,7 @@ body:has(.card[data-color="green"]:hover) {
   }
 
   .neo-btn {
-    @apply py-3 px-6 rounded-lg text-blue-500 text-center font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto right-0 left-0 flex justify-center items-center gap-3;
+    @apply py-3 px-6 rounded-lg text-blue-500 dark:text-sky-300 text-center font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto right-0 left-0 flex justify-center items-center gap-3;
   }
 
   .cta {
@@ -75,7 +91,7 @@ body:has(.card[data-color="green"]:hover) {
   }
 
   .cta-text {
-    @apply text-black-500 font-extrabold flex-1 text-3xl max-md:text-center;
+    @apply text-black-500 dark:text-slate-100 font-extrabold flex-1 text-3xl max-md:text-center;
   }
 }
 
@@ -85,6 +101,11 @@ body:has(.card[data-color="green"]:hover) {
   -webkit-backdrop-filter: blur(10px);
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dark .glassmorphism {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 .logo {
@@ -165,6 +186,15 @@ body:has(.card[data-color="green"]:hover) {
   transform: translateZ(80px) translateY(-5px) rotateX(15deg) rotateY(15deg);
 }
 
+.dark .block-container .btn-back {
+  box-shadow: 16px 0 40px rgba(0, 0, 0, 0.55);
+}
+
+.dark .block-container .btn-front {
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 /* Neo Brutalism */
 .neo-brutalism-blue {
   background: #2b77e7;
@@ -180,4 +210,11 @@ body:has(.card[data-color="green"]:hover) {
   border: #fff;
   box-shadow: 0.6vmin 0.6vmin #fff, 1vmin 1vmin #d2e4ff, 1vmin 1vmin #d2e4ff,
     0.65vmin 1vmin #d2e4ff, 1vmin 0.65vmin #d2e4ff;
+}
+
+.dark .neo-brutalism-white {
+  background: #0f172a;
+  border: #1e293b;
+  box-shadow: 0.6vmin 0.6vmin #1e293b, 1vmin 1vmin #1d4ed8, 1vmin 1vmin #1d4ed8,
+    0.65vmin 1vmin #1d4ed8, 1vmin 0.65vmin #1d4ed8;
 }

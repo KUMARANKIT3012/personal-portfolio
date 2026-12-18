@@ -4,9 +4,11 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import sakura from "../assets/sakura.mp3";
 import { HomeInfo, Loader } from "../components";
 import { soundoff, soundon } from "../assets/icons";
+import { useTheme } from "../context/ThemeContext";
 import { Bird, Island, Plane, Sky } from "../models";
 
 const Home = () => {
+  const { isDark } = useTheme();
   const audioRef = useRef(new Audio(sakura));
   audioRef.current.volume = 0.4;
   audioRef.current.loop = true;
@@ -58,7 +60,13 @@ const Home = () => {
   const [islandScale, islandPosition] = adjustIslandForScreenSize();
 
   return (
-    <section className='w-full h-screen relative'>
+    <section
+      className={`w-full h-screen relative transition-colors duration-500 ${
+        isDark
+          ? "bg-gradient-to-b from-[#030712] via-[#091128] to-[#0f172a]"
+          : ""
+      }`}
+    >
       <div className='absolute top-28 left-0 right-0 z-10 flex items-center justify-center'>
         {currentStage && <HomeInfo currentStage={currentStage} />}
       </div>
@@ -70,23 +78,35 @@ const Home = () => {
         camera={{ near: 0.1, far: 1000 }}
       >
         <Suspense fallback={<Loader />}>
-          <directionalLight position={[1, 1, 1]} intensity={2} />
-          <ambientLight intensity={0.5} />
-          <pointLight position={[10, 5, 10]} intensity={2} />
+          <directionalLight
+            position={[1, 1, 1]}
+            intensity={isDark ? 1.15 : 2}
+            color={isDark ? "#a5c4ff" : "#ffffff"}
+          />
+          <ambientLight
+            intensity={isDark ? 0.35 : 0.5}
+            color={isDark ? "#94a3b8" : "#ffffff"}
+          />
+          <pointLight
+            position={[10, 5, 10]}
+            intensity={isDark ? 1.4 : 2}
+            color={isDark ? "#ffd9a0" : "#ffffff"}
+          />
           <spotLight
             position={[0, 50, 10]}
             angle={0.15}
             penumbra={1}
-            intensity={2}
+            intensity={isDark ? 1.2 : 2}
+            color={isDark ? "#c7d2fe" : "#ffffff"}
           />
           <hemisphereLight
-            skyColor='#b1e1ff'
-            groundColor='#000000'
-            intensity={1}
+            skyColor={isDark ? "#1e3a8a" : "#b1e1ff"}
+            groundColor={isDark ? "#090d16" : "#000000"}
+            intensity={isDark ? 0.85 : 1}
           />
 
           <Bird />
-          <Sky isRotating={isRotating} />
+          <Sky isRotating={isRotating} isDark={isDark} />
           <Island
             isRotating={isRotating}
             setIsRotating={setIsRotating}
